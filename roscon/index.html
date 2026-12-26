@@ -161,14 +161,20 @@ canvas { display: block; height: 100vh; margin: auto; }
       if (piece2.burst && t >= piece2.burst + 1 && t < part.at) continue;
       if (!piece2.burst && t < part.at) continue;
       const move = part.move?.(t);
+      const spin = part.spin?.(t);
       for (const q of part.points) {
         const k = homing(piece2, part, q, t);
         if (k <= 0.01) continue;
         if (k > 0.99) landed += 1;
         else if (q.rank > 0.16 + 0.84 * smooth(0.75, 1, k)) continue;
         const away = 1 - k;
-        const p = move ? move(q.p) : q.p;
-        put(p[0] + q.fly[0] * away, p[1] + q.fly[1] * away, p[2] + q.fly[2] * away, q.n, q.color, { both: q.both, glow: q.glow, k });
+        let p = move ? move(q.p) : q.p;
+        let { n } = q;
+        if (spin) {
+          p = rotate(p.map((v, j) => v - spin.at[j]), spin.turn).map((v, j) => v + spin.at[j]);
+          n = rotate(n, spin.turn);
+        }
+        put(p[0] + q.fly[0] * away, p[1] + q.fly[1] * away, p[2] + q.fly[2] * away, n, q.color, { both: q.both, glow: q.glow, k });
       }
     }
     for (const q of piece2.live?.(t) ?? []) put(...q.p, null, q.color, { glow: q.glow ?? 1, still: q.still });

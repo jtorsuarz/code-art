@@ -25,6 +25,14 @@ Descarga el repositorio y abre `index.html`: es la portada con todas las piezas.
 | Aurora boreal | [`aurora`](aurora) | Dos cortinas de luz que se mueven con `Math.sin()`. |
 | Zorro ártico | [`zorro-artico`](zorro-artico) | La misma función lo viste dos veces: de verano y de invierno. |
 | Montaña | [`montana`](montana) | Un mapa de alturas hecho con cuatro capas de ruido. |
+| Cabaña | [`cabana`](cabana) | Un `if` espera a la noche para encender la luz. |
+| Búho | [`buho`](buho) | Gira la cabeza 270 grados y el cuerpo ni se entera. |
+| Lobo y luna | [`lobo`](lobo) | Cada aullido sale de la boca como un tren de ondas. |
+| Trineo | [`trineo`](trineo) | Un pato cuesta abajo: la gravedad suma velocidad cada segundo. |
+| Iceberg | [`iceberg`](iceberg) | Arriba, el botón. Abajo, todo lo demás. |
+| Pingüinos | [`pinguinos`](pinguinos) | Saltan en el orden de un `forEach`. |
+| Patinadora | [`patinadora`](patinadora) | Recoge los brazos y gira más deprisa. |
+| Teclado | [`teclado`](teclado) | Tres teclas: Ctrl, C y V. |
 | Chispa | [`chispa`](chispa) | Un ajolote eléctrico original, entre rayos. |
 
 ## Cómo funciona

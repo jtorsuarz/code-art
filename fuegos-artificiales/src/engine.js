@@ -1,6 +1,6 @@
 // Code-art engine: turns a piece into a grid of lit letters at any time t.
 // No DOM here, so tests and the website share it. A frame is a pure function of (piece, t).
-import { clamp, random, smooth } from './shapes.js';
+import { clamp, random, rotate, smooth } from './shapes.js';
 
 /** The letters, from the faintest to the densest. */
 export const RAMP = '.:;~=+*icvxtfLCJ0OQ8&%#@';
@@ -85,14 +85,19 @@ export function frame(scene, t, { cols, rows, cellW, cellH }) {
     if (piece.burst && t >= piece.burst + 1 && t < part.at) continue;
     if (!piece.burst && t < part.at) continue;
     const move = part.move?.(t);
+    const spin = part.spin?.(t); // { at, turn }: the part turns around `at`, light included
     for (const q of part.points) {
       const k = homing(piece, part, q, t);
       if (k <= 0.01) continue;
       if (k > 0.99) landed += 1;
       else if (q.rank > 0.16 + 0.84 * smooth(0.75, 1, k)) continue; // few letters fly, the rest appear as they land
       const away = 1 - k;
-      const p = move ? move(q.p) : q.p;
-      put(p[0] + q.fly[0] * away, p[1] + q.fly[1] * away, p[2] + q.fly[2] * away, q.n, q.color, { both: q.both, glow: q.glow, k });
+      let p = move ? move(q.p) : q.p; let { n } = q;
+      if (spin) {
+        p = rotate(p.map((v, j) => v - spin.at[j]), spin.turn).map((v, j) => v + spin.at[j]);
+        n = rotate(n, spin.turn);
+      }
+      put(p[0] + q.fly[0] * away, p[1] + q.fly[1] * away, p[2] + q.fly[2] * away, n, q.color, { both: q.both, glow: q.glow, k });
     }
   }
   for (const q of piece.live?.(t) ?? []) put(...q.p, null, q.color, { glow: q.glow ?? 1, still: q.still });

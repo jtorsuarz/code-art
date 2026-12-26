@@ -30,6 +30,17 @@ canvas { display: block; height: 100vh; margin: auto; }
     };
   }
   var spread = (i) => [(0.5 + i * 0.7548776662466927) % 1, (0.5 + i * 0.5698402909980532) % 1];
+  function rotate([x, y, z], [rx = 0, ry = 0, rz = 0] = []) {
+    let c = Math.cos(rx);
+    let s = Math.sin(rx);
+    [y, z] = [y * c - z * s, y * s + z * c];
+    c = Math.cos(ry);
+    s = Math.sin(ry);
+    [x, z] = [x * c + z * s, z * c - x * s];
+    c = Math.cos(rz);
+    s = Math.sin(rz);
+    return [x * c - y * s, x * s + y * c, z];
+  }
   var unit = (v) => {
     const l = Math.hypot(...v) || 1;
     return v.map((x) => x / l);
@@ -153,14 +164,20 @@ canvas { display: block; height: 100vh; margin: auto; }
       if (piece2.burst && t >= piece2.burst + 1 && t < part.at) continue;
       if (!piece2.burst && t < part.at) continue;
       const move = part.move?.(t);
+      const spin2 = part.spin?.(t);
       for (const q of part.points) {
         const k = homing(piece2, part, q, t);
         if (k <= 0.01) continue;
         if (k > 0.99) landed += 1;
         else if (q.rank > 0.16 + 0.84 * smooth(0.75, 1, k)) continue;
         const away = 1 - k;
-        const p = move ? move(q.p) : q.p;
-        put(p[0] + q.fly[0] * away, p[1] + q.fly[1] * away, p[2] + q.fly[2] * away, q.n, q.color, { both: q.both, glow: q.glow, k });
+        let p = move ? move(q.p) : q.p;
+        let { n } = q;
+        if (spin2) {
+          p = rotate(p.map((v, j) => v - spin2.at[j]), spin2.turn).map((v, j) => v + spin2.at[j]);
+          n = rotate(n, spin2.turn);
+        }
+        put(p[0] + q.fly[0] * away, p[1] + q.fly[1] * away, p[2] + q.fly[2] * away, n, q.color, { both: q.both, glow: q.glow, k });
       }
     }
     for (const q of piece2.live?.(t) ?? []) put(...q.p, null, q.color, { glow: q.glow ?? 1, still: q.still });
