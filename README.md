@@ -33,6 +33,15 @@ Descarga el repositorio y abre `index.html`: es la portada con todas las piezas.
 | Pingüinos | [`pinguinos`](pinguinos) | Saltan en el orden de un `forEach`. |
 | Patinadora | [`patinadora`](patinadora) | Recoge los brazos y gira más deprisa. |
 | Teclado | [`teclado`](teclado) | Tres teclas: Ctrl, C y V. |
+| Servidor | [`servidor`](servidor) | Si funciona, no lo toques. |
+| Disquete | [`disquete`](disquete) | El icono de guardar, en 3D. |
+| Bombilla | [`bombilla`](bombilla) | Un booleano: `luz = !luz`. |
+| Ovillo | [`ovillo`](ovillo) | Código espagueti, pero de lana. |
+| Molino | [`molino`](molino) | No son gigantes, son molinos. |
+| Guante de boxeo | [`guante`](guante) | Un `catch` que golpea al bug. |
+| Faro | [`faro`](faro) | Da una vuelta cada 5000 milisegundos. |
+| Brújula | [`brujula`](brujula) | Gira siempre por el lado corto. |
+| Ballena | [`ballena`](ballena) | Su salto es una curva de Bézier. |
 | Chispa | [`chispa`](chispa) | Un ajolote eléctrico original, entre rayos. |
 
 ## Cómo funciona
