@@ -2,6 +2,8 @@
 
 Figuras hechas de letras, dibujadas con JavaScript. El código que se ve en cada vídeo es el que lo dibuja, y aquí está entero: una carpeta por vídeo, sin nada que instalar.
 
+Descarga el repositorio y abre `index.html`: es la portada con todas las piezas.
+
 | Vídeo | Carpeta | Qué dibuja |
 |---|---|---|
 | Árbol de Git | [`arbol-git`](arbol-git) | El tronco es `main`, las espirales son ramas, cada bola es un commit y la corona es el merge. |
