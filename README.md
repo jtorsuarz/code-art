@@ -10,6 +10,8 @@ Descarga el repositorio y abre `index.html`: es la portada con todas las piezas.
 | Ramo de rosas | [`ramo`](ramo) | Un ramo atado con una cinta. El nombre, las frases y los colores se cambian en las primeras líneas de `bouquet.js`. |
 | Rosa | [`rosa`](rosa) | Tallo, hojas, capullo y flor, pétalo a pétalo. |
 | Diente de león de escarcha | [`diente-de-leon`](diente-de-leon) | Cada semilla es un copo de nieve, y al final el viento se lleva algunas. |
+| Doce uvas | [`uvas`](uvas) | Un `for` de doce vueltas dibuja el racimo, y cada campanada enciende una uva. |
+| Reloj de medianoche | [`medianoche`](medianoche) | Una torre con su reloj y una cuenta atrás de diez pasos: al llegar a cero, confeti. |
 | Chispa | [`chispa`](chispa) | Un ajolote eléctrico original, entre rayos. |
 
 ## Cómo funciona

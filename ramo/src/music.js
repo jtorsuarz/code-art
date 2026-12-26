@@ -78,6 +78,21 @@ export const SCORES = {
     drums: 13,
     chimes: [3.9, 6.4, 18],
   },
+  // Ten ticks from second 9; the drums and the tune enter at midnight, second 14.
+  midnight: {
+    seconds: 20, beat: 0.5, seed: 31, burst: 1.3,
+    bars: [
+      [45, 60, 64, 69, 76], [41, 60, 65, 69, 77], [48, 60, 64, 67, 76], [43, 59, 62, 67, 74], [45, 60, 64, 69, 76],
+      [41, 60, 65, 69, 77], [43, 59, 62, 67, 74], [48, 64, 67, 72, 79], [41, 60, 65, 69, 81], [43, 59, 62, 67, 83],
+    ],
+    tune: [
+      ...Array.from({ length: 10 }, (_, i) => [18 + i, i % 2 ? 67 : 72, 0.5]),
+      [28, 84, 1], [29, 88, 1], [30, 91, 1.5], [31.5, 88, 0.5], [32, 89, 1], [33, 93, 1.5], [34.5, 89, 0.5], [35, 88, 1],
+      [36, 86, 1], [37, 91, 1], [38, 95, 1], [39, 91, 1],
+    ],
+    drums: 28,
+    chimes: [5.2, 7, 14, 14.5],
+  },
   // Fast: the drums enter with the head, the tune with the sparks.
   chispa: {
     seconds: 20, beat: 20 / 48, seed: 33, burst: 1.3,
