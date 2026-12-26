@@ -109,7 +109,7 @@ export function createScreen(canvas, { piece, source, colors, handle, glow = 0.5
     const w = g.measureText(piece.file).width;
     g.font = `400 22px ${MONO}`; g.fillStyle = colors.highlight; g.fillText(`${cue.fn}()`, 30 + w + 22, ART + 29);
     g.textAlign = 'right'; g.fillStyle = colors.textMuted;
-    g.fillText(`${landed.toLocaleString('en-US')} puntos`, W - 30, ART + 29);
+    g.fillText(`${landed.toLocaleString('es-ES')} puntos`, W - 30, ART + 29);
     g.save(); g.beginPath(); g.rect(0, ART + 56, W, H - ART - 56); g.clip();
     const top = scrollAt(t);
     const y = (i) => CODE_TOP + (i - top) * LINE + LINE / 2;

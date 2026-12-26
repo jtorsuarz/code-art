@@ -11,4 +11,12 @@ export async function play({ source, brand }) {
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
+  // Browsers only play sound after a click: it starts the film again, with its music.
+  const music = document.getElementById('music');
+  canvas.addEventListener('click', () => {
+    if (!music.paused) { music.pause(); return; }
+    music.currentTime = 0;
+    music.play();
+    start = performance.now();
+  });
 }

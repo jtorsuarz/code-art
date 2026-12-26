@@ -1,5 +1,10 @@
 import { blend, clamp, mix, random, rotate, sheet, tube } from '../shapes.js';
 
+// Change these lines and the rose is yours.
+const OPENING = 'git init rosa';
+const CLOSING = 'git commit -m "florece"';
+const PHRASE = 'Florece a tu ritmo';
+
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 const NIGHT = [120, 10, 60];
 const PINK = [255, 74, 150];
@@ -97,6 +102,9 @@ function drift(t) {
   });
 }
 
+const fade = (t, from, to) =>
+  Math.max(0, Math.min(1, (t - from) * 2, (to - t) * 2));
+
 export const piece = {
   file: 'rose.js', seconds: 20, seed: 11, burst: 1.3,
   parts: [
@@ -107,7 +115,12 @@ export const piece = {
   ],
   after: [{ at: 11.6, fn: 'drift' }],
   live: drift,
+  texts: (t) => [
+    { text: `$ ${OPENING}`, y: 66, size: 40, alpha: fade(t, 2.6, 9) },
+    { text: `$ ${CLOSING}`, y: 66, size: 40, alpha: fade(t, 12, 19.6) },
+    { text: PHRASE, y: 1190, size: 46, alpha: t < 1.3 ? 1 : fade(t, 12, 30) },
+  ],
   camera: (t) => ({
-    yaw: (t / 20) * Math.PI * 2, tilt: 0.55, y: -0.16, zoom: 1.04,
+    yaw: (t / 20) * Math.PI * 2, tilt: 0.55, y: -0.06, zoom: 0.96,
   }),
 };

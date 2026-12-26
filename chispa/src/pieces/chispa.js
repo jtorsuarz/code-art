@@ -1,5 +1,10 @@
 import { ball, blend, random, sheet, tube } from '../shapes.js';
 
+// Change these lines and the axolotl is yours.
+const OPENING = 'npm run chispa';
+const CLOSING = 'echo "hola"';
+const NAME = 'Hola, soy Chispa';
+
 const ROSE = [255, 132, 178];
 const PALE = [255, 214, 226];
 const WINE = [225, 29, 72];
@@ -101,6 +106,9 @@ function sparks(t) {
   return dots;
 }
 
+const fade = (t, from, to) =>
+  Math.max(0, Math.min(1, (t - from) * 2, (to - t) * 2));
+
 export const piece = {
   file: 'chispa.js', seconds: 20, seed: 25, burst: 1.3,
   parts: [
@@ -112,6 +120,11 @@ export const piece = {
   ],
   after: [{ at: 10.6, fn: 'sparks' }],
   live: sparks,
+  texts: (t) => [
+    { text: `$ ${OPENING}`, y: 66, size: 40, alpha: fade(t, 2.6, 9) },
+    { text: `$ ${CLOSING}`, y: 66, size: 40, alpha: fade(t, 11, 19.6) },
+    { text: NAME, y: 1190, size: 46, alpha: t < 1.3 ? 1 : fade(t, 11, 30) },
+  ],
   camera: (t) => {
     const k = Math.min(1, Math.max(0, (t - 12.4) / 4.8));
     const turn = k * k * (3 - 2 * k) * Math.PI * 2;

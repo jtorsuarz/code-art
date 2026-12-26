@@ -7,7 +7,7 @@
 body { margin: 0; background: black; }
 canvas { display: block; height: 100vh; margin: auto; }
 </style></head>
-<body><canvas id="screen"></canvas>
+<body><canvas id="screen"></canvas><audio id="music" src="music.m4a" loop></audio>
 <script>
 (() => {
   // ../code-art/rosa/src/shapes.js
@@ -329,7 +329,7 @@ canvas { display: block; height: 100vh; margin: auto; }
       g.fillText(`${cue.fn}()`, 30 + w + 22, ART + 29);
       g.textAlign = "right";
       g.fillStyle = colors2.textMuted;
-      g.fillText(`${landed.toLocaleString("en-US")} puntos`, W - 30, ART + 29);
+      g.fillText(`${landed.toLocaleString("es-ES")} puntos`, W - 30, ART + 29);
       g.save();
       g.beginPath();
       g.rect(0, ART + 56, W, H - ART - 56);
@@ -384,6 +384,9 @@ canvas { display: block; height: 100vh; margin: auto; }
   }
 
   // ../code-art/rosa/src/pieces/rose.js
+  var OPENING = "git init rosa";
+  var CLOSING = 'git commit -m "florece"';
+  var PHRASE = "Florece a tu ritmo";
   var GOLDEN2 = Math.PI * (3 - Math.sqrt(5));
   var NIGHT = [120, 10, 60];
   var PINK = [255, 74, 150];
@@ -469,6 +472,7 @@ canvas { display: block; height: 100vh; margin: auto; }
       return { p: at, color: PINK, glow: 0.9 };
     });
   }
+  var fade = (t, from, to) => Math.max(0, Math.min(1, (t - from) * 2, (to - t) * 2));
   var piece = {
     file: "rose.js",
     seconds: 20,
@@ -482,11 +486,16 @@ canvas { display: block; height: 100vh; margin: auto; }
     ],
     after: [{ at: 11.6, fn: "drift" }],
     live: drift,
+    texts: (t) => [
+      { text: `$ ${OPENING}`, y: 66, size: 40, alpha: fade(t, 2.6, 9) },
+      { text: `$ ${CLOSING}`, y: 66, size: 40, alpha: fade(t, 12, 19.6) },
+      { text: PHRASE, y: 1190, size: 46, alpha: t < 1.3 ? 1 : fade(t, 12, 30) }
+    ],
     camera: (t) => ({
       yaw: t / 20 * Math.PI * 2,
       tilt: 0.55,
-      y: -0.16,
-      zoom: 1.04
+      y: -0.06,
+      zoom: 0.96
     })
   };
 
@@ -501,9 +510,19 @@ canvas { display: block; height: 100vh; margin: auto; }
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
+    const music = document.getElementById("music");
+    canvas.addEventListener("click", () => {
+      if (!music.paused) {
+        music.pause();
+        return;
+      }
+      music.currentTime = 0;
+      music.play();
+      start = performance.now();
+    });
   }
 
   // <stdin>
-  play({ "source": "import { blend, clamp, mix, random, rotate, sheet, tube } from '../shapes.js';\n\nconst GOLDEN = Math.PI * (3 - Math.sqrt(5));\nconst NIGHT = [120, 10, 60];\nconst PINK = [255, 74, 150];\nconst LIGHT = [255, 178, 212];\nconst GREEN = [38, 150, 92];\nconst LEAF = [70, 205, 130];\n\n// One petal: k = 0 is the closed heart, k = 1 the outer ring.\nexport function petal(k, angle, { night, pink, light }, count) {\n  const width = mix(1.35, 0.82, k);\n  const paint = (u, v) => {\n    const rim = clamp((v - 0.9) * 10 + (Math.abs(u - 0.5) - 0.44) * 12);\n    return blend(blend(night, pink, clamp(v * 1.7 - 0.6)), light, rim);\n  };\n  return sheet({\n    count, paint,\n    at: (u, v) => {\n      const side = (u - 0.5) * 2;\n      const a = angle + side * width * (0.35 + 0.65 * v);\n      const tip = v * (1 - 0.24 * side ** 4);\n      const open = mix(0.03, 0.4, k) * tip ** 0.7;\n      const r = 0.04 + k * 0.12 + open + 0.12 * k * tip ** 7;\n      const ruffle = 0.02 * Math.sin(side * 7 + k * 40) * v * v * k;\n      const h = mix(0.66, 0.42, k) * tip - 0.1 * k * tip ** 7 + ruffle;\n      return [Math.sin(a) * r, h, Math.cos(a) * r];\n    },\n  });\n}\n\n// Each petal turns the golden angle, so none hides the next.\nexport function flower({ from = 0, to = 24, total = 24, count = 2600, colors }) {\n  const out = [];\n  for (let i = from; i < to; i += 1) {\n    out.push(...petal(i / (total - 1), i * GOLDEN, colors, count));\n  }\n  return out;\n}\n\n// Moves a flower to its place, tilted `lean` towards `side`.\nexport function place(points, { at, size = 1, lean = 0, side = 0 }) {\n  const turn = [lean, side, 0];\n  return points.map((q) => ({\n    ...q, n: rotate(q.n, turn),\n    p: rotate(q.p, turn).map((v, i) => v * size + at[i]),\n  }));\n}\n\nconst colors = { night: NIGHT, pink: PINK, light: LIGHT };\nconst top = { at: [0, 0.22, 0], size: 1.3, lean: 0.12 };\n\nconst curve = (v) => [\n  0.1 * Math.sin(v * 2.6) - 0.05, mix(-1.45, 0.26, v), -0.05 + 0.05 * v,\n];\n\nfunction stem() {\n  const paint = (v, u) => blend(GREEN, LEAF, u * 0.5);\n  return tube({ path: curve, radius: () => 0.036, count: 9000, paint });\n}\n\nfunction leaves() {\n  return [[0.3, 1], [0.5, -1], [0.68, 1]].flatMap(([v, side]) => {\n    const root = curve(v);\n    return sheet({\n      count: 9000,\n      paint: (u, w) => blend(GREEN, LEAF, Math.abs(u - 0.5) < 0.05 ? 0 : w),\n      at: (u, w) => {\n        const half = 0.17 * Math.sin(Math.PI * w ** 0.8) * (u - 0.5) * 2;\n        const x = root[0] + side * w * 0.62;\n        const y = root[1] + Math.sin(w * 2.4) * 0.2 + half * 0.75;\n        return [x, y, root[2] + half * 0.7 + w * 0.16];\n      },\n    });\n  });\n}\n\nfunction bud() {\n  return place(flower({ to: 9, colors, count: 3400 }), top);\n}\n\nfunction bloom() {\n  return place(flower({ from: 9, colors, count: 4600 }), top);\n}\n\nconst ring = (p) => Math.hypot(p[0], p[2]);\n\n// Loose petals that fall in circles, each on its own clock.\nfunction drift(t) {\n  const rng = random(9);\n  return Array.from({ length: 70 }, () => {\n    const age = (t / 20 + rng()) % 1;\n    const a = rng() * 6.28 + age * 6.28 * 2;\n    const r = 0.6 + rng() * 0.6;\n    const at = [Math.cos(a) * r, 1.7 - age * 3.4, Math.sin(a) * r];\n    return { p: at, color: PINK, glow: 0.9 };\n  });\n}\n\nexport const piece = {\n  file: 'rose.js', seconds: 20, seed: 11, burst: 1.3,\n  parts: [\n    { make: stem, at: 2.4 },\n    { make: leaves, at: 4.2 },\n    { make: bud, at: 6.2, then: 'petal' },\n    { make: bloom, at: 8.6, seconds: 2.4, order: ring },\n  ],\n  after: [{ at: 11.6, fn: 'drift' }],\n  live: drift,\n  camera: (t) => ({\n    yaw: (t / 20) * Math.PI * 2, tilt: 0.55, y: -0.16, zoom: 1.04,\n  }),\n};\n", "brand": { "colors": { "accent": "#9B1C3D", "accentStrong": "#E11D48", "highlight": "#F472B6", "accentDeep": "#4A1028", "background": "#0F0F0F", "surface": "#1A1A1A", "text": "#FAFAFA", "textMuted": "#C4C4C4", "textSubtle": "#7A7A7A" }, "handle": "@jtorsuarz" } });
+  play({ "source": "import { blend, clamp, mix, random, rotate, sheet, tube } from '../shapes.js';\n\n// Change these lines and the rose is yours.\nconst OPENING = 'git init rosa';\nconst CLOSING = 'git commit -m \"florece\"';\nconst PHRASE = 'Florece a tu ritmo';\n\nconst GOLDEN = Math.PI * (3 - Math.sqrt(5));\nconst NIGHT = [120, 10, 60];\nconst PINK = [255, 74, 150];\nconst LIGHT = [255, 178, 212];\nconst GREEN = [38, 150, 92];\nconst LEAF = [70, 205, 130];\n\n// One petal: k = 0 is the closed heart, k = 1 the outer ring.\nexport function petal(k, angle, { night, pink, light }, count) {\n  const width = mix(1.35, 0.82, k);\n  const paint = (u, v) => {\n    const rim = clamp((v - 0.9) * 10 + (Math.abs(u - 0.5) - 0.44) * 12);\n    return blend(blend(night, pink, clamp(v * 1.7 - 0.6)), light, rim);\n  };\n  return sheet({\n    count, paint,\n    at: (u, v) => {\n      const side = (u - 0.5) * 2;\n      const a = angle + side * width * (0.35 + 0.65 * v);\n      const tip = v * (1 - 0.24 * side ** 4);\n      const open = mix(0.03, 0.4, k) * tip ** 0.7;\n      const r = 0.04 + k * 0.12 + open + 0.12 * k * tip ** 7;\n      const ruffle = 0.02 * Math.sin(side * 7 + k * 40) * v * v * k;\n      const h = mix(0.66, 0.42, k) * tip - 0.1 * k * tip ** 7 + ruffle;\n      return [Math.sin(a) * r, h, Math.cos(a) * r];\n    },\n  });\n}\n\n// Each petal turns the golden angle, so none hides the next.\nexport function flower({ from = 0, to = 24, total = 24, count = 2600, colors }) {\n  const out = [];\n  for (let i = from; i < to; i += 1) {\n    out.push(...petal(i / (total - 1), i * GOLDEN, colors, count));\n  }\n  return out;\n}\n\n// Moves a flower to its place, tilted `lean` towards `side`.\nexport function place(points, { at, size = 1, lean = 0, side = 0 }) {\n  const turn = [lean, side, 0];\n  return points.map((q) => ({\n    ...q, n: rotate(q.n, turn),\n    p: rotate(q.p, turn).map((v, i) => v * size + at[i]),\n  }));\n}\n\nconst colors = { night: NIGHT, pink: PINK, light: LIGHT };\nconst top = { at: [0, 0.22, 0], size: 1.3, lean: 0.12 };\n\nconst curve = (v) => [\n  0.1 * Math.sin(v * 2.6) - 0.05, mix(-1.45, 0.26, v), -0.05 + 0.05 * v,\n];\n\nfunction stem() {\n  const paint = (v, u) => blend(GREEN, LEAF, u * 0.5);\n  return tube({ path: curve, radius: () => 0.036, count: 9000, paint });\n}\n\nfunction leaves() {\n  return [[0.3, 1], [0.5, -1], [0.68, 1]].flatMap(([v, side]) => {\n    const root = curve(v);\n    return sheet({\n      count: 9000,\n      paint: (u, w) => blend(GREEN, LEAF, Math.abs(u - 0.5) < 0.05 ? 0 : w),\n      at: (u, w) => {\n        const half = 0.17 * Math.sin(Math.PI * w ** 0.8) * (u - 0.5) * 2;\n        const x = root[0] + side * w * 0.62;\n        const y = root[1] + Math.sin(w * 2.4) * 0.2 + half * 0.75;\n        return [x, y, root[2] + half * 0.7 + w * 0.16];\n      },\n    });\n  });\n}\n\nfunction bud() {\n  return place(flower({ to: 9, colors, count: 3400 }), top);\n}\n\nfunction bloom() {\n  return place(flower({ from: 9, colors, count: 4600 }), top);\n}\n\nconst ring = (p) => Math.hypot(p[0], p[2]);\n\n// Loose petals that fall in circles, each on its own clock.\nfunction drift(t) {\n  const rng = random(9);\n  return Array.from({ length: 70 }, () => {\n    const age = (t / 20 + rng()) % 1;\n    const a = rng() * 6.28 + age * 6.28 * 2;\n    const r = 0.6 + rng() * 0.6;\n    const at = [Math.cos(a) * r, 1.7 - age * 3.4, Math.sin(a) * r];\n    return { p: at, color: PINK, glow: 0.9 };\n  });\n}\n\nconst fade = (t, from, to) =>\n  Math.max(0, Math.min(1, (t - from) * 2, (to - t) * 2));\n\nexport const piece = {\n  file: 'rose.js', seconds: 20, seed: 11, burst: 1.3,\n  parts: [\n    { make: stem, at: 2.4 },\n    { make: leaves, at: 4.2 },\n    { make: bud, at: 6.2, then: 'petal' },\n    { make: bloom, at: 8.6, seconds: 2.4, order: ring },\n  ],\n  after: [{ at: 11.6, fn: 'drift' }],\n  live: drift,\n  texts: (t) => [\n    { text: `$ ${OPENING}`, y: 66, size: 40, alpha: fade(t, 2.6, 9) },\n    { text: `$ ${CLOSING}`, y: 66, size: 40, alpha: fade(t, 12, 19.6) },\n    { text: PHRASE, y: 1190, size: 46, alpha: t < 1.3 ? 1 : fade(t, 12, 30) },\n  ],\n  camera: (t) => ({\n    yaw: (t / 20) * Math.PI * 2, tilt: 0.55, y: -0.06, zoom: 0.96,\n  }),\n};\n", "brand": { "colors": { "accent": "#9B1C3D", "accentStrong": "#E11D48", "highlight": "#F472B6", "accentDeep": "#4A1028", "background": "#0F0F0F", "surface": "#1A1A1A", "text": "#FAFAFA", "textMuted": "#C4C4C4", "textSubtle": "#7A7A7A" }, "handle": "@jtorsuarz" } });
 })();
 </script></body></html>
