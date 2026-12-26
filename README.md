@@ -12,6 +12,11 @@ Descarga el repositorio y abre `index.html`: es la portada con todas las piezas.
 | Diente de león de escarcha | [`diente-de-leon`](diente-de-leon) | Cada semilla es un copo de nieve, y al final el viento se lleva algunas. |
 | Doce uvas | [`uvas`](uvas) | Un `for` de doce vueltas dibuja el racimo, y cada campanada enciende una uva. |
 | Reloj de medianoche | [`medianoche`](medianoche) | Una torre con su reloj y una cuenta atrás de diez pasos: al llegar a cero, confeti. |
+| Fuegos artificiales | [`fuegos-artificiales`](fuegos-artificiales) | Cada cohete es una función: peonía, anillo, sauce y corazón. |
+| Reloj de arena | [`reloj-de-arena`](reloj-de-arena) | La arena baja de un lado a otro, grano a grano, hasta que se acaba el tiempo. |
+| Brindis | [`brindis`](brindis) | Dos copas y una lista de burbujas: cada una sube, crece y se va. |
+| Camello con regalos | [`camello`](camello) | Una cola de regalos: el primero que llega es el primero que sale. |
+| Roscón de Reyes | [`roscon`](roscon) | Ocho trozos y un haba: `random()` decide en cuál está. |
 | Chispa | [`chispa`](chispa) | Un ajolote eléctrico original, entre rayos. |
 
 ## Cómo funciona

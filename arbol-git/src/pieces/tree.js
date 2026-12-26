@@ -140,6 +140,6 @@ export const piece = {
     { text: WISH, y: 1190, size: 46, alpha: t < 1.3 ? 1 : fade(t, 13.2, 30) },
   ],
   camera: (t) => ({
-    yaw: (t / 20) * TAU, tilt: 0.16, y: -0.1, zoom: 0.8,
+    yaw: (t / 20) * TAU, tilt: 0.16, y: -0.12, zoom: 0.73,
   }),
 };
