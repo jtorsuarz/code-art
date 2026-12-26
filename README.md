@@ -17,6 +17,14 @@ Descarga el repositorio y abre `index.html`: es la portada con todas las piezas.
 | Brindis | [`brindis`](brindis) | Dos copas y una lista de burbujas: cada una sube, crece y se va. |
 | Camello con regalos | [`camello`](camello) | Una cola de regalos: el primero que llega es el primero que sale. |
 | Roscón de Reyes | [`roscon`](roscon) | Ocho trozos y un haba: `random()` decide en cuál está. |
+| Muñeco de nieve | [`muneco-de-nieve`](muneco-de-nieve) | Se derrite con el sol y vuelve con la nieve: nada se redibuja, solo se mueve. |
+| Copo de nieve | [`copo-de-nieve`](copo-de-nieve) | Una rama con ramas más pequeñas que son la misma función. |
+| Café | [`cafe`](cafe) | Un `while` de cuatro sorbos y una taza que se rellena. |
+| Chimenea | [`chimenea`](chimenea) | Un fuego hecho de ruido: números al azar unidos con curvas suaves. |
+| Bufanda | [`bufanda`](bufanda) | Un bucle dentro de otro: las filas y los puntos. |
+| Aurora boreal | [`aurora`](aurora) | Dos cortinas de luz que se mueven con `Math.sin()`. |
+| Zorro ártico | [`zorro-artico`](zorro-artico) | La misma función lo viste dos veces: de verano y de invierno. |
+| Montaña | [`montana`](montana) | Un mapa de alturas hecho con cuatro capas de ruido. |
 | Chispa | [`chispa`](chispa) | Un ajolote eléctrico original, entre rayos. |
 
 ## Cómo funciona
