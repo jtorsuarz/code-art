@@ -2,11 +2,11 @@ import { blend, mix, random, sheet, tube } from '../shapes.js';
 import { flower, place } from './rose.js';
 
 // Change these lines and the flowers are yours.
-const NAME = 'para ti';
+const NAME = 'Para ti';
 const OPENING = 'git add flores';
 const CLOSING = 'git commit -m "te quiero"';
 const PETALS = {
-  night: [70, 4, 24], pink: [214, 24, 66], light: [255, 132, 160],
+  night: [70, 4, 24], pink: [214, 24, 66], light: [255, 176, 196],
 };
 
 const GREEN = [30, 128, 84];
@@ -15,7 +15,7 @@ const WINE = [150, 16, 52];
 const TAU = Math.PI * 2;
 
 // One rose in the middle and six around it: [lean, side].
-const AROUND = [0, 1, 2, 3, 4, 5].map((i) => [0.86, (i / 6) * TAU + 0.3]);
+const AROUND = [0, 1, 2, 3, 4, 5].map((i) => [1, (i / 6) * TAU + 0.3]);
 const SPOTS = [[0.05, 0], ...AROUND];
 
 const spot = ([lean, side], r = 0.62) => [
@@ -30,7 +30,7 @@ function stems() {
     const end = spot(s);
     const [x, z] = [Math.sin(s[1]) * s[0], Math.cos(s[1]) * s[0]];
     const knot = [x * 0.07, -0.62, z * 0.07];
-    const foot = [-x * 0.32, -1.2 - (i % 3) * 0.05, -z * 0.32];
+    const foot = [-x * 0.16, -1.02 - (i % 3) * 0.05, -z * 0.16];
     const path = (v) => knot.map((k, j) => (v < 0.4
       ? mix(foot[j], k, v / 0.4) : mix(k, end[j], (v - 0.4) / 0.6)));
     const paint = (v, u) => blend(GREEN, MINT, u * 0.4);
@@ -72,7 +72,7 @@ function leaves() {
 function roses() {
   const one = flower({ total: 18, to: 18, count: 1100, colors: PETALS });
   return SPOTS.flatMap((s) => place(one, {
-    at: spot(s, 0.5), size: 0.72, lean: s[0], side: s[1],
+    at: spot(s, 0.66), size: 0.6, lean: s[0], side: s[1],
   }));
 }
 
@@ -108,6 +108,6 @@ export const piece = {
     { text: NAME, y: 1176, size: 46, alpha: t < 1.3 ? 1 : fade(t, 12, 30) },
   ],
   camera: (t) => ({
-    yaw: 0.4 * Math.sin((t / 20) * TAU), tilt: 0.4, y: -0.06, zoom: 0.95,
+    yaw: 0.4 * Math.sin((t / 20) * TAU), tilt: 0.4, y: 0.08, zoom: 0.95,
   }),
 };

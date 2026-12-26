@@ -64,6 +64,20 @@ export const SCORES = {
     drums: 16,
     chimes: [4.4, 7.6, 11.8],
   },
+  // Twelve strokes of a clock, one per grape, from second 12.5.
+  grapes: {
+    seconds: 20, beat: 0.5, seed: 30, burst: 1.3,
+    bars: [
+      [48, 60, 64, 67, 76], [43, 59, 62, 67, 74], [45, 60, 64, 69, 76], [41, 60, 65, 69, 77], [48, 64, 67, 72, 76],
+      [43, 59, 62, 67, 79], [48, 60, 64, 67, 79], [40, 59, 64, 67, 76], [41, 60, 65, 69, 79], [43, 59, 62, 67, 79],
+    ],
+    tune: [
+      ...Array.from({ length: 12 }, (_, i) => [25 + i, 67, 2]), [25, 79, 1], [27, 76, 1], [29, 79, 1], [31, 83, 1], [33, 81, 1], [35, 84, 1],
+      [36, 86, 1], [37, 91, 1], [38, 88, 0.5], [38.5, 86, 1],
+    ],
+    drums: 13,
+    chimes: [3.9, 6.4, 18],
+  },
   // Fast: the drums enter with the head, the tune with the sparks.
   chispa: {
     seconds: 20, beat: 20 / 48, seed: 33, burst: 1.3,
