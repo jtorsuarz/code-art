@@ -1,0 +1,15 @@
+{
+  "colors": {
+    "accent": "#9B1C3D",
+    "accentStrong": "#E11D48",
+    "highlight": "#F472B6",
+    "accentDeep": "#4A1028",
+    "background": "#0F0F0F",
+    "surface": "#1A1A1A",
+    "text": "#FAFAFA",
+    "textMuted": "#C4C4C4",
+    "textSubtle": "#7A7A7A"
+  },
+  "handle": "@jtorsuarz_en",
+  "language": "en-US"
+}
